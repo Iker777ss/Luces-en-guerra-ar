@@ -1,3 +1,4 @@
+
 name: Crear APK LightWar AR
 
 on:
@@ -22,17 +23,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Preparar Android
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Instalar herramientas Android
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extraer proyecto
         run: unzip -q LightWarAR_Android.zip
 
       - name: Compilar APK
-        run: gradle -p LightWarAR_Android assembleDebug
+        run: gradle --no-daemon -p LightWarAR_Android assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
